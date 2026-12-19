@@ -1,0 +1,15 @@
+# Secrets and personal data: never publish
+.env
+.env.*
+!.env.example
+profile/
+data/
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+dist/
+*.egg-info/
