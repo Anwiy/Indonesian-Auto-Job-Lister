@@ -4,27 +4,30 @@
 > Milestones come from `PRD.md` §13. Last updated: 2026-12-19
 
 ## Current status
-Setup is done and no app code exists yet. Next up: **Milestone 1 (Scaffold)**.
+Milestone 1 (Scaffold) is done: config loading works and is tested. Next up: **Milestone 2 (DB layer)**.
 
 ## Done
 - 2026-12-19: PRD and `CLAUDE.md` written
 - 2026-12-19: Git repo initialized and linked to GitHub (`Anwiy/Indonesian-Auto-Job-Lister`)
 - 2026-12-19: `.gitignore` added (covers `.env`, `profile/`, `data/`)
 - 2026-12-19: Agent skills configured (`docs/agents/`, GitHub triage labels)
+- 2026-12-19: First commit pushed
+- 2026-12-19: **Milestone 1 (Scaffold)**: `pyproject.toml`, folders, config + secrets loading (F1), example files, 15 tests
+- 2026-12-19: Example model changed to `gemini/gemini-3.5-flash-lite` (Google shut down `gemini-2.0-flash`)
 
 ## In progress
 - Nothing yet
 
-## Next: Milestone 1 (Scaffold)
-- [ ] First commit and push
-- [ ] `pyproject.toml` with Python 3.12, pytest and ruff
-- [ ] Folder structure from PRD §11
-- [ ] Config loading: `config.yaml` + `.env`, with clear validation errors (F1)
-- [ ] `config.example.yaml` and `.env.example`
-- [ ] Config validation tests passing
+## Next: Milestone 2 (DB layer)
+- [ ] Settle the three database questions under Known issues
+- [ ] Add the SQLModel dependency
+- [ ] `Job` table from PRD §9 (`src/jobfinder/db/models.py`)
+- [ ] Save and deduplicate jobs (F3) (`src/jobfinder/db/repo.py`)
+- [ ] Mark jobs not seen for `freshness_days` as `expired` (F9)
+- [ ] Tests for dedup and freshness
 
 ## Milestones
-- [ ] 1. Scaffold
+- [x] 1. Scaffold
 - [ ] 2. DB layer: models, dedup, freshness (F3, F9)
 - [ ] 3. First source: Greenhouse + fixture test (F2)
 - [ ] 4. LLM layer: client, prompt, JSON validation, retry (F5), CV parsing (F6)
@@ -38,6 +41,7 @@ Setup is done and no app code exists yet. Next up: **Milestone 1 (Scaffold)**.
 - `score_failed` (F5) is missing from the `status` values in PRD §9. Decide before Milestone 2.
 - `seniority_match` is in the LLM output but has no `Job` column (PRD §9). Decide before Milestone 2.
 - Dedup is described two ways: F3 includes the URL, §9 doesn't. Decide before Milestone 2.
+- `gemini/gemini-3.5-flash-lite` hasn't been tested through LiteLLM. Check in Milestone 4.
 
 ## Open questions (PRD §15)
 - [ ] Final project name

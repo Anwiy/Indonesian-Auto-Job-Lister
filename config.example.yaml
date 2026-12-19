@@ -1,0 +1,26 @@
+# Copy this file to config.yaml and edit it. config.yaml is gitignored.
+
+profile:
+  cv_path: profile/cv.pdf # PDF, TXT or MD
+
+preferences:
+  roles: ["AI Engineer", "Machine Learning Engineer", "Data Analyst"]
+  include_keywords: ["python", "llm"]
+  exclude_keywords: ["senior", "10+ years"]
+  locations: ["Jakarta", "Remote"]
+  job_types: ["intern", "full-time"] # full-time, intern, contract, remote
+  min_salary: null # whole number without separators, e.g. 8000000
+  currency: IDR
+
+llm:
+  model: gemini/gemini-3.5-flash-lite # any LiteLLM model string
+  max_jobs_per_run: 100 # caps LLM cost per run
+
+sources:
+  greenhouse: { enabled: true, companies: ["example-co"] }
+  lever: { enabled: true, companies: ["example-co"] }
+
+freshness_days: 14 # hide jobs not seen for this many days
+
+alerts:
+  telegram: { enabled: false, min_score: 80 }

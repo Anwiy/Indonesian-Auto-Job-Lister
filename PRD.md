@@ -184,7 +184,7 @@ preferences:
   min_salary: null
   currency: IDR
 llm:
-  model: gemini/gemini-2.0-flash   # any LiteLLM model string
+  model: gemini/gemini-3.5-flash-lite   # any LiteLLM model string
   max_jobs_per_run: 100
 sources:
   greenhouse: { enabled: true, companies: ["example-co"] }
