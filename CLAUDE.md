@@ -16,7 +16,7 @@ Users bring their own LLM API key; jobs are fetched from many sites, prefiltered
 6. Keep explanations short and practical; I'm learning, so briefly explain *why* for non-obvious choices.
 
 ## Stack
-Python 3.12 · uv · LiteLLM · SQLite + SQLModel · httpx + selectolax · Playwright (only when needed) · pypdf · pydantic-settings · Typer · APScheduler · Streamlit · pytest · ruff
+Python 3.12 · uv · LiteLLM · SQLite + SQLModel · httpx + selectolax · Playwright (only when needed) · pypdf · pydantic-settings · ruamel.yaml · Typer · APScheduler · Streamlit · pytest · ruff
 
 ## Commands
 ```bash

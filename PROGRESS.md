@@ -4,9 +4,10 @@
 > Milestones come from `PRD.md` §13. Last updated: 2026-12-21
 
 ## Current status
-Milestones 1–6 are done: `jobfinder run` finds and scores jobs, and `jobfinder ui` shows them. Next up: **Milestone 6b (Settings page)**.
+Milestones 1–6b are done: `jobfinder run` finds and scores jobs; `jobfinder ui` shows them and has a Settings page. Next up: **Milestone 7 (Lever source → tag v0.1)**.
 
 ## Done
+- 2026-12-21: **Milestone 6b (Settings page, F14)**: edit preferences, sources and model (saved to `config.yaml` with comments kept, checked by `load_config` first), save the API key to `.env` (never shown), upload the CV to `profile/` (checked before replacing); opens first when there's no `config.yaml`; 35 tests. Checked in a real browser
 - 2026-12-21: **Milestone 6 (Streamlit UI)**: job list page (F8) with filters, score badge, reasons, red flags, posted vs estimated salary, "Open original", status buttons; `jobfinder ui` (F7), local-only with usage statistics off; 43 tests. Checked in a real browser
 - 2026-12-21: **First real run** (Gemini free tier, 10 Greenhouse boards): 2,474 jobs fetched, 98 matched preferences (90 new), 10 scored, 0 failed
 - 2026-12-19: PRD and `CLAUDE.md` written
@@ -30,7 +31,7 @@ Milestones 1–6 are done: `jobfinder run` finds and scores jobs, and `jobfinder
 - Nothing
 
 ## Next
-- [ ] Milestone 6b (Settings page, F14)
+- [ ] Milestone 7 (Lever source, F2) → tag **v0.1**
 
 ## Milestones
 - [x] 1. Scaffold
@@ -39,7 +40,7 @@ Milestones 1–6 are done: `jobfinder run` finds and scores jobs, and `jobfinder
 - [x] 4. LLM layer: client, prompt, JSON validation, retry (F5), CV parsing (F6)
 - [x] 5. Pipeline + CLI: prefilter (F4), `init`, `run`, `sources list` (F7)
 - [x] 6. Streamlit UI: list, filters, status actions (F8), `ui` command (F7)
-- [ ] 6b. Settings page: preferences, sources, model, API key, CV upload (F14)
+- [x] 6b. Settings page: preferences, sources, model, API key, CV upload (F14)
 - [ ] 7. Second source: Lever (F2) → tag **v0.1**
 - [ ] 8. Indonesian sources, alerts, scheduler, GitHub Actions (F10–F13) → **v0.2**
 
@@ -66,6 +67,9 @@ Milestones 1–6 are done: `jobfinder run` finds and scores jobs, and `jobfinder
 - "Remote" in `locations` matches remote jobs in any country (e.g. "Remote, United Kingdom"). Use e.g. "Remote, Indonesia" to narrow it.
 - `jobfinder init` and `jobfinder ui` must run from the project folder (they use the example files, `data/jobs.db` and `config.yaml` there).
 - Streamlit makes web addresses written in job text or LLM reasons clickable (escaping can't stop it). Hidden links, images and `javascript:` links are blocked, so a link always shows where it goes.
+- Saving through the Settings page can shift a comment's position on its line in `config.yaml` (the comment text is kept).
+- Changing preferences doesn't re-check jobs already in the database; new preferences apply from the next `jobfinder run`.
+- Company board names aren't checked on the Settings page; a wrong name shows a warning during `jobfinder run`.
 - Streamlit shows an "install skills" popup when it detects an AI agent running the app (e.g. during Claude Code testing); normal use doesn't show it.
 - Jobs removed by the prefilter aren't saved, so there's no record of what was filtered out.
 - The test suite takes about 20s, because one test file loads LiteLLM (about 12s).

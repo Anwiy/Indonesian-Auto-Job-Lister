@@ -101,6 +101,7 @@ def ui(port: int = typer.Option(8501, "--port", help="Port for the local web pag
         "--browser.gatherUsageStats=false",  # Don't send usage statistics to Streamlit.
         "--server.showEmailPrompt=false",  # Skip Streamlit's first-run "Email:" question.
         "--client.toolbarMode=minimal",  # Hide "Deploy": this page stays on your computer.
+        "--server.maxUploadSize=10",  # MB; matches the CV size limit in settings.py.
     ]
     try:
         code = subprocess.call(command)

@@ -10,7 +10,7 @@ from streamlit.testing.v1 import AppTest
 from jobfinder.db.models import Job, JobStatus, ScoreStatus
 from jobfinder.db.repo import open_db
 
-APP = Path(__file__).parent.parent / "app" / "streamlit_app.py"
+APP = Path(__file__).parent.parent / "app" / "jobs_page.py"
 NOW = datetime(2026, 12, 21, 12, 0, tzinfo=UTC)
 
 

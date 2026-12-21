@@ -127,5 +127,6 @@ def test_ui_starts_streamlit_on_this_computer_only(
         "--browser.gatherUsageStats=false",
         "--server.showEmailPrompt=false",
         "--client.toolbarMode=minimal",
+        "--server.maxUploadSize=10",
     ):
         assert option in command
