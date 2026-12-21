@@ -182,6 +182,7 @@ Rules for every source:
 | red_flags | JSON | list of strings |
 | seniority_match | enum? | under / match / over |
 | salary_estimate_min / max | int? | LLM estimate — always labeled "estimate" |
+| salary_estimate_currency | str? | currency of the LLM estimate, e.g. IDR |
 | salary_estimate_confidence | enum? | low / medium / high |
 | llm_model | str? | which model scored it |
 

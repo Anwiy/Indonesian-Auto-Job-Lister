@@ -107,5 +107,6 @@ class Job(SQLModel, table=True):
     seniority_match: SeniorityMatch | None = None
     salary_estimate_min: int | None = None  # LLM guess: always label it "estimate"
     salary_estimate_max: int | None = None
+    salary_estimate_currency: str | None = None
     salary_estimate_confidence: Confidence | None = None
     llm_model: str | None = None
