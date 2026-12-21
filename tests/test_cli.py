@@ -109,3 +109,23 @@ def test_outage_summary_does_not_blame_the_limit(
     assert "Scoring stopped early: the LLM is unavailable" in result.output
     assert "5 jobs are still waiting for a score." in result.output
     assert "max_jobs_per_run" not in result.output
+
+
+def test_ui_starts_streamlit_on_this_computer_only(
+    project: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    calls: list[list[str]] = []
+    monkeypatch.setattr(cli.subprocess, "call", lambda command: calls.append(command) or 0)
+    result = runner.invoke(cli.app, ["ui", "--port", "8600"])
+    assert result.exit_code == 0, result.output
+    [command] = calls
+    assert command[1:4] == ["-m", "streamlit", "run"]
+    assert Path(command[4]) == ROOT / "app" / "streamlit_app.py"
+    for option in (
+        "--server.address=localhost",
+        "--server.port=8600",
+        "--browser.gatherUsageStats=false",
+        "--server.showEmailPrompt=false",
+        "--client.toolbarMode=minimal",
+    ):
+        assert option in command

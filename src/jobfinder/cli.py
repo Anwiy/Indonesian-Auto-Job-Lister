@@ -1,7 +1,9 @@
-"""The `jobfinder` command: init, run and sources list."""
+"""The `jobfinder` command: init, run, ui and sources list."""
 
 import logging
 import shutil
+import subprocess
+import sys
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import NoReturn
@@ -19,6 +21,7 @@ from jobfinder.sources.base import PoliteClient
 
 DB_PATH = Path("data/jobs.db")
 CACHE_DIR = Path("data/cache")
+APP_PATH = Path(__file__).resolve().parents[2] / "app" / "streamlit_app.py"
 CONFIG_OPTION = typer.Option(Path("config.yaml"), "--config", help="Path to your config file.")
 
 app = typer.Typer(help="Find jobs that fit your CV.", no_args_is_help=True)
@@ -79,6 +82,31 @@ def run(config_path: Path = CONFIG_OPTION) -> None:
     finally:
         engine.dispose()
     _print_report(report, len(sources))
+
+
+@app.command()
+def ui(port: int = typer.Option(8501, "--port", help="Port for the local web page.")) -> None:
+    """Open the job list in your browser."""
+    if not APP_PATH.exists():
+        _fail(f"{APP_PATH} is missing. Run this from the jobfinder project folder.")
+    typer.echo("Starting the job list. Press Ctrl+C here to stop it.")
+    command = [
+        sys.executable,
+        "-m",
+        "streamlit",
+        "run",
+        str(APP_PATH),
+        "--server.address=localhost",  # Only this computer can open the page.
+        f"--server.port={port}",
+        "--browser.gatherUsageStats=false",  # Don't send usage statistics to Streamlit.
+        "--server.showEmailPrompt=false",  # Skip Streamlit's first-run "Email:" question.
+        "--client.toolbarMode=minimal",  # Hide "Deploy": this page stays on your computer.
+    ]
+    try:
+        code = subprocess.call(command)
+    except KeyboardInterrupt:
+        code = 0
+    raise typer.Exit(code)
 
 
 @sources_app.command("list")

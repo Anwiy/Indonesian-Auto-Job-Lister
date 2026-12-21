@@ -1,12 +1,14 @@
 # Progress
 
 > Read at the start of every session; update at the end of each session or milestone.
-> Milestones come from `PRD.md` §13. Last updated: 2026-12-19
+> Milestones come from `PRD.md` §13. Last updated: 2026-12-21
 
 ## Current status
-Milestone 5 (Pipeline + CLI) is done except the first run with a real key and CV. `jobfinder run` works end to end. Next up: **first real run**, then **Milestone 6 (Streamlit UI)**.
+Milestones 1–6 are done: `jobfinder run` finds and scores jobs, and `jobfinder ui` shows them. Next up: **Milestone 6b (Settings page)**.
 
 ## Done
+- 2026-12-21: **Milestone 6 (Streamlit UI)**: job list page (F8) with filters, score badge, reasons, red flags, posted vs estimated salary, "Open original", status buttons; `jobfinder ui` (F7), local-only with usage statistics off; 43 tests. Checked in a real browser
+- 2026-12-21: **First real run** (Gemini free tier, 10 Greenhouse boards): 2,474 jobs fetched, 98 matched preferences (90 new), 10 scored, 0 failed
 - 2026-12-19: PRD and `CLAUDE.md` written
 - 2026-12-19: Git repo initialized and linked to GitHub (`Anwiy/Indonesian-Auto-Job-Lister`)
 - 2026-12-19: `.gitignore` added (covers `.env`, `profile/`, `data/`)
@@ -25,11 +27,10 @@ Milestone 5 (Pipeline + CLI) is done except the first run with a real key and CV
 - 2026-12-19: Settled: dedup ignores the URL; failed scores go in `score_status`; `seniority_match` is stored; only `new` jobs expire
 
 ## In progress
-- Nothing yet
+- Nothing
 
 ## Next
-- [ ] First real run: `.env` with the API key, CV in `profile/`, real Greenhouse companies in `config.yaml`
-- [ ] Milestone 6 (Streamlit UI): ranked list, filters, score badge, reasons, salary (posted vs estimated), "Open original" link, status buttons (F8), `jobfinder ui` command (F7)
+- [ ] Milestone 6b (Settings page, F14)
 
 ## Milestones
 - [x] 1. Scaffold
@@ -37,7 +38,7 @@ Milestone 5 (Pipeline + CLI) is done except the first run with a real key and CV
 - [x] 3. First source: Greenhouse + fixture test (F2)
 - [x] 4. LLM layer: client, prompt, JSON validation, retry (F5), CV parsing (F6)
 - [x] 5. Pipeline + CLI: prefilter (F4), `init`, `run`, `sources list` (F7)
-- [ ] 6. Streamlit UI: list, filters, status actions (F8), `ui` command (F7)
+- [x] 6. Streamlit UI: list, filters, status actions (F8), `ui` command (F7)
 - [ ] 6b. Settings page: preferences, sources, model, API key, CV upload (F14)
 - [ ] 7. Second source: Lever (F2) → tag **v0.1**
 - [ ] 8. Indonesian sources, alerts, scheduler, GitHub Actions (F10–F13) → **v0.2**
@@ -59,9 +60,13 @@ Milestone 5 (Pipeline + CLI) is done except the first run with a real key and CV
 - Dedup is approximate: "Jakarta" and "Jakarta, Indonesia" count as different jobs, and two separate openings with the same company, title and location count as one.
 - When a job appears on a second site, the first copy's link and details are kept.
 - `open_db` creates missing tables but doesn't update existing ones. Changing the `Job` table later needs a migration or a fresh database.
-- Scoring hasn't run against a real LLM yet. Waiting for the first real run.
+- Score quality hasn't been reviewed yet: the first 10 scores need a human look.
+- Gemini's free tier lets Google use what is sent (including CV text) to improve its products; the paid tier doesn't.
+- Greenhouse and Lever boards must be named one by one; most Indonesian companies checked have neither (see Milestone 8 for Indonesian sources).
 - "Remote" in `locations` matches remote jobs in any country (e.g. "Remote, United Kingdom"). Use e.g. "Remote, Indonesia" to narrow it.
-- `jobfinder init` must run from the project folder, because it copies the example files from there.
+- `jobfinder init` and `jobfinder ui` must run from the project folder (they use the example files, `data/jobs.db` and `config.yaml` there).
+- Streamlit makes web addresses written in job text or LLM reasons clickable (escaping can't stop it). Hidden links, images and `javascript:` links are blocked, so a link always shows where it goes.
+- Streamlit shows an "install skills" popup when it detects an AI agent running the app (e.g. during Claude Code testing); normal use doesn't show it.
 - Jobs removed by the prefilter aren't saved, so there's no record of what was filtered out.
 - The test suite takes about 20s, because one test file loads LiteLLM (about 12s).
 - Salary estimates assume monthly pay (`min_salary` is documented as monthly too).
