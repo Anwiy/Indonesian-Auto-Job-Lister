@@ -4,7 +4,7 @@
 > Milestones come from `PRD.md` §13. Last updated: 2026-12-19
 
 ## Current status
-Milestone 2 (DB layer) is done: jobs are saved without duplicates, and old ones expire. Next up: **Milestone 3 (First source: Greenhouse)**.
+Milestone 3 (Greenhouse) is done: jobs are fetched from Greenhouse boards and can be saved. Next up: **Milestone 4 (LLM layer)**.
 
 ## Done
 - 2026-12-19: PRD and `CLAUDE.md` written
@@ -15,6 +15,7 @@ Milestone 2 (DB layer) is done: jobs are saved without duplicates, and old ones 
 - 2026-12-19: **Milestone 1 (Scaffold)**: `pyproject.toml`, folders, config + secrets loading (F1), example files, 15 tests
 - 2026-12-19: Example model changed to `gemini/gemini-3.5-flash-lite` (Google shut down `gemini-2.0-flash`)
 - 2026-12-19: **Milestone 2 (DB layer)**: `Job` table, `RawJob` format, dedup (F3), freshness (F9), 22 tests
+- 2026-12-21: **Milestone 3 (First source: Greenhouse)**: `BaseSource`, `SearchQuery`, polite HTTP client (1s between requests, retries), HTML-to-text, Greenhouse source (F2), 22 tests. Live check: 228 jobs in 2.6s
 - 2026-12-21: Researched job sources: planned six more (F19–F24); scraping Indeed, JobStreet and Bebee directly and bypassing bot detection marked not supported
 - 2026-12-21: Planned four CV-suggestion features (F15–F18) for after v0.2
 - 2026-12-21: Planned a Settings page (F14, Milestone 6b) so users can set everything without editing files
@@ -23,16 +24,18 @@ Milestone 2 (DB layer) is done: jobs are saved without duplicates, and old ones 
 ## In progress
 - Nothing yet
 
-## Next: Milestone 3 (First source: Greenhouse)
-- [ ] `BaseSource` and `SearchQuery` from PRD §8 (`src/jobfinder/sources/base.py`), with rate limiting
-- [ ] Greenhouse public job board source, returning `RawJob` items (F2)
-- [ ] Fail soft: a broken source or listing is logged and skipped
-- [ ] Fixture-based test, with no live network calls
+## Next: Milestone 4 (LLM layer)
+- [ ] Add LiteLLM; client using the model from `config.yaml` and the key from `.env`
+- [ ] Scoring prompt: judge only from the CV and job text, never invent company facts (PRD §9)
+- [ ] Validate the JSON output; retry once, then set `score_status` to `score_failed` (F5)
+- [ ] CV loading from `profile/` (PDF / TXT / MD), cached by file hash (F6)
+- [ ] Check `gemini/gemini-3.5-flash-lite` works through LiteLLM
+- [ ] Tests with mocked LLM calls only
 
 ## Milestones
 - [x] 1. Scaffold
 - [x] 2. DB layer: models, dedup, freshness (F3, F9)
-- [ ] 3. First source: Greenhouse + fixture test (F2)
+- [x] 3. First source: Greenhouse + fixture test (F2)
 - [ ] 4. LLM layer: client, prompt, JSON validation, retry (F5), CV parsing (F6)
 - [ ] 5. Pipeline + CLI: prefilter (F4), `init`, `run`, `sources list` (F7)
 - [ ] 6. Streamlit UI: list, filters, status actions (F8), `ui` command (F7)
@@ -58,6 +61,10 @@ Milestone 2 (DB layer) is done: jobs are saved without duplicates, and old ones 
 - When a job appears on a second site, the first copy's link and details are kept.
 - `open_db` creates missing tables but doesn't update existing ones. Changing the `Job` table later needs a migration or a fresh database.
 - `gemini/gemini-3.5-flash-lite` hasn't been tested through LiteLLM. Check in Milestone 4.
+- The HTTP client connects over IPv4 only, because a slow IPv6 route made downloads take 86s instead of 1.4s. IPv6-only networks can't fetch jobs (a warning is logged).
+- `robots.txt` is checked by hand for each source and recorded in its file; there's no automatic check yet.
+- Greenhouse provides no job type or salary, so those stay empty for its jobs.
+- Greenhouse returns every job on a board; filtering by the user's roles comes in Milestone 5.
 
 ## Open questions (PRD §15)
 - [ ] Final project name

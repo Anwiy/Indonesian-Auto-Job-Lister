@@ -1,0 +1,59 @@
+{
+  "jobs": [
+    {
+      "absolute_url": "https://job-boards.greenhouse.io/contoh/jobs/1001",
+      "id": 1001,
+      "internal_job_id": 5001,
+      "title": "Data Analyst",
+      "company_name": "PT Contoh Teknologi",
+      "location": {
+        "name": "Jakarta, Indonesia"
+      },
+      "first_published": "2026-12-16T09:00:00+07:00",
+      "updated_at": "2026-12-18T10:00:00+07:00",
+      "requisition_id": "DA-1",
+      "language": "id",
+      "content": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;Kami mencari &lt;strong&gt;Data Analyst&lt;/strong&gt; untuk tim kami.&lt;/p&gt;&lt;/div&gt;&lt;h2&gt;Requirements&lt;/h2&gt;&lt;ul&gt;&lt;li&gt;SQL &amp;amp; Python&lt;/li&gt;&lt;li&gt;2+ years&lt;/li&gt;&lt;/ul&gt;&lt;script&gt;track()&lt;/script&gt;&lt;style&gt;p{color:red}&lt;/style&gt;",
+      "metadata": null,
+      "departments": [
+        {
+          "id": 1,
+          "name": "Data",
+          "child_ids": [],
+          "parent_id": null
+        }
+      ],
+      "offices": [
+        {
+          "id": 2,
+          "name": "Jakarta",
+          "location": null,
+          "child_ids": [],
+          "parent_id": null
+        }
+      ]
+    },
+    {
+      "absolute_url": "https://job-boards.greenhouse.io/contoh/jobs/1002",
+      "id": 1002,
+      "title": "Machine Learning Engineer (Remote)",
+      "location": {
+        "name": "Remote"
+      },
+      "updated_at": "2026-12-17T08:30:00-05:00",
+      "content": ""
+    },
+    {
+      "absolute_url": "https://job-boards.greenhouse.io/contoh/jobs/1003",
+      "id": 1003,
+      "location": {
+        "name": "Jakarta"
+      },
+      "updated_at": "2026-12-17T08:30:00+07:00",
+      "content": ""
+    }
+  ],
+  "meta": {
+    "total": 3
+  }
+}
