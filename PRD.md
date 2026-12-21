@@ -60,7 +60,7 @@ An **open-source, local-first job finder**. Each user runs it on their own machi
 | F1 | Config | `config.yaml` (preferences, sources) + `.env` (API keys). Validated on startup with clear errors. |
 | F2 | Source plugins | `BaseSource` interface; at least **Greenhouse** and **Lever** public boards working. |
 | F3 | Storage | SQLite DB; jobs deduplicated by hash of normalized (company, title, location). |
-| F4 | Prefilter | Keyword include/exclude + location + job type filters run **before** any LLM call. |
+| F4 | Prefilter | Keyword include/exclude + location + job type filters run **before** any LLM call. Exclude keywords match job titles only; unknown values (no location, job type or salary) never remove a job. |
 | F5 | LLM scoring | Each new job scored 0–100 with structured JSON output (see §9). Invalid JSON is retried once, then marked `score_failed` in `score_status`. |
 | F6 | CV parsing | Reads PDF / TXT / MD from `profile/`; extracted text cached by file hash. |
 | F7 | CLI | `jobfinder init`, `jobfinder run`, `jobfinder ui`, `jobfinder sources list`. |

@@ -4,7 +4,7 @@
 > Milestones come from `PRD.md` §13. Last updated: 2026-12-19
 
 ## Current status
-Milestone 4 (LLM layer) is done: the CV is read and jobs can be scored, tested with fake LLM replies. Next up: **Milestone 5 (Pipeline + CLI)**.
+Milestone 5 (Pipeline + CLI) is done except the first run with a real key and CV. `jobfinder run` works end to end. Next up: **first real run**, then **Milestone 6 (Streamlit UI)**.
 
 ## Done
 - 2026-12-19: PRD and `CLAUDE.md` written
@@ -15,6 +15,8 @@ Milestone 4 (LLM layer) is done: the CV is read and jobs can be scored, tested w
 - 2026-12-19: **Milestone 1 (Scaffold)**: `pyproject.toml`, folders, config + secrets loading (F1), example files, 15 tests
 - 2026-12-19: Example model changed to `gemini/gemini-3.5-flash-lite` (Google shut down `gemini-2.0-flash`)
 - 2026-12-19: **Milestone 2 (DB layer)**: `Job` table, `RawJob` format, dedup (F3), freshness (F9), 22 tests
+- 2026-12-21: **Milestone 5 (Pipeline + CLI)**: prefilter (F4), pipeline, source registry, `jobfinder init` / `run` / `sources list` (F7), 42 tests. Real runs with GitLab's board: wrong key gives a clear error; an unreachable LLM stops scoring cleanly; duplicates are detected
+- 2026-12-21: Fixed the LLM client: LiteLLM's `num_retries` needs a missing package and crashed on a wrong key; retries are now our own and skip permanent errors
 - 2026-12-21: **Milestone 4 (LLM layer)**: CV loading with cache (F6), LiteLLM client with three error kinds, scoring prompt that treats job text as data, JSON validation with one retry (F5), `salary_estimate_currency` column, 49 tests
 - 2026-12-21: **Milestone 3 (First source: Greenhouse)**: `BaseSource`, `SearchQuery`, polite HTTP client (1s between requests, retries), HTML-to-text, Greenhouse source (F2), 22 tests. Live check: 228 jobs in 2.6s
 - 2026-12-21: Researched job sources: planned six more (F19–F24); scraping Indeed, JobStreet and Bebee directly and bypassing bot detection marked not supported
@@ -25,20 +27,16 @@ Milestone 4 (LLM layer) is done: the CV is read and jobs can be scored, tested w
 ## In progress
 - Nothing yet
 
-## Next: Milestone 5 (Pipeline + CLI)
-- [ ] Prefilter: include/exclude keywords, locations, job types, before any LLM call (F4)
-- [ ] Pipeline: fetch → save → expire → prefilter → score pending jobs (up to `max_jobs_per_run`)
-- [ ] Stop on LLM setup errors; leave jobs pending on temporary errors
-- [ ] Typer CLI: `jobfinder init`, `jobfinder run`, `jobfinder sources list` (F7)
-- [ ] Logging setup, so source and LLM warnings are shown
-- [ ] First real run with the user's key and CV
+## Next
+- [ ] First real run: `.env` with the API key, CV in `profile/`, real Greenhouse companies in `config.yaml`
+- [ ] Milestone 6 (Streamlit UI): ranked list, filters, score badge, reasons, salary (posted vs estimated), "Open original" link, status buttons (F8), `jobfinder ui` command (F7)
 
 ## Milestones
 - [x] 1. Scaffold
 - [x] 2. DB layer: models, dedup, freshness (F3, F9)
 - [x] 3. First source: Greenhouse + fixture test (F2)
 - [x] 4. LLM layer: client, prompt, JSON validation, retry (F5), CV parsing (F6)
-- [ ] 5. Pipeline + CLI: prefilter (F4), `init`, `run`, `sources list` (F7)
+- [x] 5. Pipeline + CLI: prefilter (F4), `init`, `run`, `sources list` (F7)
 - [ ] 6. Streamlit UI: list, filters, status actions (F8), `ui` command (F7)
 - [ ] 6b. Settings page: preferences, sources, model, API key, CV upload (F14)
 - [ ] 7. Second source: Lever (F2) → tag **v0.1**
@@ -61,9 +59,12 @@ Milestone 4 (LLM layer) is done: the CV is read and jobs can be scored, tested w
 - Dedup is approximate: "Jakarta" and "Jakarta, Indonesia" count as different jobs, and two separate openings with the same company, title and location count as one.
 - When a job appears on a second site, the first copy's link and details are kept.
 - `open_db` creates missing tables but doesn't update existing ones. Changing the `Job` table later needs a migration or a fresh database.
-- Scoring hasn't run against a real LLM yet (tests use fake replies). First real run in Milestone 5.
+- Scoring hasn't run against a real LLM yet. Waiting for the first real run.
+- "Remote" in `locations` matches remote jobs in any country (e.g. "Remote, United Kingdom"). Use e.g. "Remote, Indonesia" to narrow it.
+- `jobfinder init` must run from the project folder, because it copies the example files from there.
+- Jobs removed by the prefilter aren't saved, so there's no record of what was filtered out.
 - The test suite takes about 20s, because one test file loads LiteLLM (about 12s).
-- Salary estimates assume monthly pay. `min_salary` in the config should say it is monthly too.
+- Salary estimates assume monthly pay (`min_salary` is documented as monthly too).
 - The HTTP client connects over IPv4 only, because a slow IPv6 route made downloads take 86s instead of 1.4s. IPv6-only networks can't fetch jobs (a warning is logged).
 - `robots.txt` is checked by hand for each source and recorded in its file; there's no automatic check yet.
 - Greenhouse provides no job type or salary, so those stay empty for its jobs.

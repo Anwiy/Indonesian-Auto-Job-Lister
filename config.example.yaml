@@ -5,11 +5,13 @@ profile:
 
 preferences:
   roles: ["AI Engineer", "Machine Learning Engineer", "Data Analyst"]
+  # A job is kept if its title contains one of your roles, or its title or description
+  # contains one of these keywords. Leave this empty to match on roles only.
   include_keywords: ["python", "llm"]
-  exclude_keywords: ["senior", "10+ years"]
-  locations: ["Jakarta", "Remote"]
+  exclude_keywords: ["senior", "lead", "principal"] # checked against job titles only
+  locations: ["Jakarta", "Remote"] # jobs with no location are kept
   job_types: ["intern", "full-time"] # full-time, intern, contract, remote
-  min_salary: null # whole number without separators, e.g. 8000000
+  min_salary: null # monthly, whole number without separators, e.g. 8000000
   currency: IDR
 
 llm:
@@ -17,8 +19,9 @@ llm:
   max_jobs_per_run: 100 # caps LLM cost per run
 
 sources:
+  # Board names, from boards.greenhouse.io/<name> or job-boards.greenhouse.io/<name>
   greenhouse: { enabled: true, companies: ["example-co"] }
-  lever: { enabled: true, companies: ["example-co"] }
+  lever: { enabled: false, companies: ["example-co"] } # coming in a later milestone
 
 freshness_days: 14 # hide jobs not seen for this many days
 

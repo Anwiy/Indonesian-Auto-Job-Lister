@@ -23,6 +23,7 @@ Python 3.12 · uv · LiteLLM · SQLite + SQLModel · httpx + selectolax · Playw
 uv sync                      # install dependencies
 uv run jobfinder init        # create config + DB
 uv run jobfinder run         # fetch → prefilter → score → save
+uv run jobfinder sources list  # show available and enabled sources
 uv run jobfinder ui          # launch Streamlit UI
 uv run pytest                # tests
 uv run ruff check . && uv run ruff format .

@@ -12,11 +12,13 @@ from jobfinder.llm.client import LiteLLMClient, LLMJobError, LLMSetupError, LLMT
 MODEL = "gemini/gemini-3.5-flash-lite"
 
 
-def fake_completion(monkeypatch: pytest.MonkeyPatch, outcome: Any) -> list[dict[str, Any]]:
+def fake_completion(monkeypatch: pytest.MonkeyPatch, *outcomes: Any) -> list[dict[str, Any]]:
+    """Each call takes the next outcome (the last one repeats); exceptions are raised."""
     calls: list[dict[str, Any]] = []
 
     def completion(**kwargs: Any) -> Any:
         calls.append(kwargs)
+        outcome = outcomes[min(len(calls), len(outcomes)) - 1]
         if isinstance(outcome, Exception):
             raise outcome
         return litellm.ModelResponse(
@@ -25,6 +27,11 @@ def fake_completion(monkeypatch: pytest.MonkeyPatch, outcome: Any) -> list[dict[
 
     monkeypatch.setattr(litellm, "completion", completion)
     return calls
+
+
+def client(sleeps: list[float] | None = None) -> LiteLLMClient:
+    pauses = sleeps if sleeps is not None else []
+    return LiteLLMClient(MODEL, SecretStr("test-key"), sleep=pauses.append)
 
 
 def test_sends_messages_key_and_json_mode(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -39,7 +46,7 @@ def test_sends_messages_key_and_json_mode(monkeypatch: pytest.MonkeyPatch) -> No
     ]
     assert call["api_key"] == "test-key"
     assert call["response_format"] == {"type": "json_object"}
-    assert call["num_retries"] == 2
+    assert "num_retries" not in call  # needs an extra package; we retry ourselves
 
 
 def test_no_key_is_sent_when_none_is_set(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -85,7 +92,7 @@ def test_errors_are_sorted_into_three_kinds(
 ) -> None:
     fake_completion(monkeypatch, api_error(kind))
     with pytest.raises(expected, match=message):
-        LiteLLMClient(MODEL, SecretStr("test-key")).complete("s", "u")
+        client().complete("s", "u")
 
 
 def test_key_never_appears_in_error_messages(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -93,3 +100,34 @@ def test_key_never_appears_in_error_messages(monkeypatch: pytest.MonkeyPatch) ->
     with pytest.raises(LLMSetupError) as caught:
         LiteLLMClient(MODEL, SecretStr("secret-123")).complete("s", "u")
     assert "secret-123" not in str(caught.value)
+
+
+def test_temporary_problem_is_retried(monkeypatch: pytest.MonkeyPatch) -> None:
+    calls = fake_completion(monkeypatch, api_error(litellm.RateLimitError), '{"score": 1}')
+    sleeps: list[float] = []
+    assert client(sleeps).complete("s", "u") == '{"score": 1}'
+    assert (len(calls), sleeps) == (2, [2.0])
+
+
+def test_temporary_problem_gives_up_after_three_tries(monkeypatch: pytest.MonkeyPatch) -> None:
+    calls = fake_completion(monkeypatch, api_error(litellm.ServiceUnavailableError))
+    sleeps: list[float] = []
+    with pytest.raises(LLMTemporaryError):
+        client(sleeps).complete("s", "u")
+    assert (len(calls), sleeps) == (3, [2.0, 4.0])
+
+
+@pytest.mark.parametrize("kind", [litellm.AuthenticationError, litellm.ContextWindowExceededError])
+def test_permanent_problems_are_not_retried(
+    monkeypatch: pytest.MonkeyPatch, kind: type[Exception]
+) -> None:
+    calls = fake_completion(monkeypatch, api_error(kind))
+    with pytest.raises((LLMSetupError, LLMJobError)):
+        client().complete("s", "u")
+    assert len(calls) == 1
+
+
+def test_unexpected_error_becomes_temporary(monkeypatch: pytest.MonkeyPatch) -> None:
+    fake_completion(monkeypatch, Exception("tenacity import failed"))
+    with pytest.raises(LLMTemporaryError, match="unexpected Exception"):
+        client().complete("s", "u")
