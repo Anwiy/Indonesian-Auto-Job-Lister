@@ -59,13 +59,13 @@ An **open-source, local-first job finder**. Each user runs it on their own machi
 |---|---|---|
 | F1 | Config | `config.yaml` (preferences, sources) + `.env` (API keys). Validated on startup with clear errors. |
 | F2 | Source plugins | `BaseSource` interface; at least **Greenhouse** and **Lever** public boards working. |
-| F3 | Storage | SQLite DB; jobs deduplicated by hash of normalized (company, title, location) + URL. |
+| F3 | Storage | SQLite DB; jobs deduplicated by hash of normalized (company, title, location). |
 | F4 | Prefilter | Keyword include/exclude + location + job type filters run **before** any LLM call. |
-| F5 | LLM scoring | Each new job scored 0–100 with structured JSON output (see §9). Invalid JSON is retried once, then marked `score_failed`. |
+| F5 | LLM scoring | Each new job scored 0–100 with structured JSON output (see §9). Invalid JSON is retried once, then marked `score_failed` in `score_status`. |
 | F6 | CV parsing | Reads PDF / TXT / MD from `profile/`; extracted text cached by file hash. |
 | F7 | CLI | `jobfinder init`, `jobfinder run`, `jobfinder ui`, `jobfinder sources list`. |
 | F8 | UI | Streamlit page: ranked list, filters, score badge, reasons, salary (posted vs estimated), "Open original" link, status buttons. |
-| F9 | Freshness | Jobs not seen for N days (default 14) marked `expired` and hidden by default. |
+| F9 | Freshness | `new` jobs not seen for N days (default 14) marked `expired` and hidden by default. Saved, applied and hidden jobs keep their status. |
 
 ### v0.2
 - F10. Indonesian sources: Glints, Kalibrr, Dealls (then JobStreet ID).
@@ -150,9 +150,11 @@ Rules for every source:
 | salary_currency | str? | e.g. IDR |
 | posted_at, first_seen, last_seen | datetime | |
 | status | enum | new / saved / applied / hidden / expired |
+| score_status | enum | pending / scored / score_failed |
 | score | int? | 0–100 |
 | score_reasons | JSON | list of strings |
 | red_flags | JSON | list of strings |
+| seniority_match | enum? | under / match / over |
 | salary_estimate_min / max | int? | LLM estimate — always labeled "estimate" |
 | salary_estimate_confidence | enum? | low / medium / high |
 | llm_model | str? | which model scored it |
