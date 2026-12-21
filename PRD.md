@@ -41,8 +41,8 @@ An **open-source, local-first job finder**. Each user runs it on their own machi
 
 ## 5. User Stories
 
-1. As a user, I set my target roles, locations, job types and salary range in a config file.
-2. As a user, I add my CV once and the tool uses it to score every job.
+1. As a user, I set my target roles, locations, job types and salary range in the app or in a config file.
+2. As a user, I upload my CV once, in the app or by placing it in `profile/`, and the tool uses it to score every job.
 3. As a user, I run one command and new jobs are fetched, scored and saved.
 4. As a user, I open a local web page and see jobs sorted by fit score, with reasons.
 5. As a user, I filter by score, source, location, job type, salary and date.
@@ -66,6 +66,7 @@ An **open-source, local-first job finder**. Each user runs it on their own machi
 | F7 | CLI | `jobfinder init`, `jobfinder run`, `jobfinder ui`, `jobfinder sources list`. |
 | F8 | UI | Streamlit page: ranked list, filters, score badge, reasons, salary (posted vs estimated), "Open original" link, status buttons. |
 | F9 | Freshness | `new` jobs not seen for N days (default 14) marked `expired` and hidden by default. Saved, applied and hidden jobs keep their status. |
+| F14 | Settings page | Streamlit page to edit preferences, sources and LLM model (saved to `config.yaml`), enter the API key (saved to `.env`, never shown again) and upload the CV (saved to `profile/`). Validated with the same rules as F1. First launch opens Settings if no config exists. Hand-editing `config.yaml` still works. |
 
 ### v0.2
 - F10. Indonesian sources: Glints, Kalibrr, Dealls (then JobStreet ID).
@@ -76,8 +77,33 @@ An **open-source, local-first job finder**. Each user runs it on their own machi
 ### Later
 - Docker Compose one-command setup.
 - Embedding-based pre-ranking (cheap semantic filter before LLM).
-- Tailored CV / cover-letter suggestions per job (suggest only, never auto-send).
 - More sources via community contributions.
+
+### Later: CV suggestions
+Separate features, built one at a time after v0.2. All of them only suggest: the app never edits the CV or sends anything, and the LLM must not invent experience, skills or company facts.
+
+| # | Feature | What it does |
+|---|---|---|
+| F15 | Suggested search settings | Reads the CV and pre-fills job titles, keywords and seniority on the Settings page. The user accepts or edits them before saving. |
+| F16 | CV feedback | General feedback on the CV: missing skills, unclear wording, structure. |
+| F17 | Skill gaps | Looks across the jobs found and lists skills that keep coming up but aren't in the CV, e.g. "SQL appears in 70% of your matches". |
+| F18 | Per-job tailoring | For one job, suggests how to adjust the CV and drafts cover-letter points. Never auto-sends. |
+
+### Later: more sources
+Built one at a time after v0.2. Each follows the source rules in §8. Prices and terms below were checked on 2026-12-21; re-check before building.
+
+| # | Source | How it works |
+|---|---|---|
+| F19 | Ashby | Free official public job-board feed, per company. |
+| F20 | SmartRecruiters | Free official public job-board feed, per company. |
+| F21 | Careers-page reader | Reads standard JobPosting markup (schema.org, used by Google's job search) from any company careers page that allows it. |
+| F22 | Search results | Searches for jobs on sites that can't be fetched directly (e.g. `site:id.indeed.com "Data Analyst" Jakarta`) through an official search API, and saves only the title, link and snippet. Never visits the site itself. One adapter per provider: Gemini (Google Search grounding: 5,000 free searches/month on a paid-tier account, then $14 per 1,000), OpenAI (Responses API web search, $10 per 1,000, site filter), Claude (web search tool, $10 per 1,000, site filter) and Brave Search API (free monthly credits, then $5 per 1,000). Defaults to the user's LLM provider. Links are taken only from the provider's structured search results, never from the LLM's text. Jobs are labeled "limited info", and results may be out of date. |
+| F23 | Remote Rocketship (optional) | Official API; needs the user's own paid subscription and API key. |
+| F24 | Firecrawl (optional) | Alternative to Playwright for hard-to-read pages on sites that allow automated access. Needs the user's own Firecrawl key. |
+
+### Not supported
+- **Scraping Indeed, JobStreet or Bebee directly.** Their `robots.txt` (checked 2026-12-21) blocks scrapers or the pages a source would need, and Indeed and JobStreet also block AI bots. Their terms of service haven't been reviewed. Reach them through search results (F22) instead.
+- **Bypassing bot detection** (stealth browsers such as Patchright or SeleniumBase's undetected mode, CAPTCHA solving, proxy rotation). The project never works around a site's protections.
 
 ## 7. Tech Stack
 
@@ -225,7 +251,7 @@ alerts:
 - **Privacy:** CV, API keys and DB never leave the user's machine except LLM calls to the user's chosen provider. `profile/`, `data/`, `.env` are gitignored.
 - **Cost:** prefilter before LLM; score only new jobs; cap jobs per run; cache by job hash + model.
 - **Reliability:** per-source error isolation; retries with backoff on network errors.
-- **Compliance:** prefer official APIs and public ATS feeds; document each source's method in its file; no auto-apply; store only snippets + links.
+- **Compliance:** prefer official APIs and public ATS feeds; respect `robots.txt` and site terms; never bypass bot detection; document each source's method in its file; no auto-apply; store only snippets + links.
 - **Portability:** works on Windows, macOS, Linux.
 
 ## 13. Milestones (build order)
@@ -236,6 +262,7 @@ alerts:
 4. **LLM layer** — LiteLLM client, prompt, JSON validation, retry.
 5. **Pipeline + CLI** — `init`, `run`.
 6. **Streamlit UI** — list, filters, status actions.
+   - **6b. Settings page** — preferences, sources, model, API key, CV upload (F14).
 7. **Second source** — Lever. → **Tag v0.1**
 8. Indonesian sources, alerts, scheduler, GitHub Actions. → **v0.2**
 

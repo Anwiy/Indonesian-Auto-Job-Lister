@@ -15,6 +15,9 @@ Milestone 2 (DB layer) is done: jobs are saved without duplicates, and old ones 
 - 2026-12-19: **Milestone 1 (Scaffold)**: `pyproject.toml`, folders, config + secrets loading (F1), example files, 15 tests
 - 2026-12-19: Example model changed to `gemini/gemini-3.5-flash-lite` (Google shut down `gemini-2.0-flash`)
 - 2026-12-19: **Milestone 2 (DB layer)**: `Job` table, `RawJob` format, dedup (F3), freshness (F9), 22 tests
+- 2026-12-21: Researched job sources: planned six more (F19–F24); scraping Indeed, JobStreet and Bebee directly and bypassing bot detection marked not supported
+- 2026-12-21: Planned four CV-suggestion features (F15–F18) for after v0.2
+- 2026-12-21: Planned a Settings page (F14, Milestone 6b) so users can set everything without editing files
 - 2026-12-19: Settled: dedup ignores the URL; failed scores go in `score_status`; `seniority_match` is stored; only `new` jobs expire
 
 ## In progress
@@ -33,8 +36,21 @@ Milestone 2 (DB layer) is done: jobs are saved without duplicates, and old ones 
 - [ ] 4. LLM layer: client, prompt, JSON validation, retry (F5), CV parsing (F6)
 - [ ] 5. Pipeline + CLI: prefilter (F4), `init`, `run`, `sources list` (F7)
 - [ ] 6. Streamlit UI: list, filters, status actions (F8), `ui` command (F7)
+- [ ] 6b. Settings page: preferences, sources, model, API key, CV upload (F14)
 - [ ] 7. Second source: Lever (F2) → tag **v0.1**
 - [ ] 8. Indonesian sources, alerts, scheduler, GitHub Actions (F10–F13) → **v0.2**
+
+## Future (after v0.2, one at a time)
+- [ ] F15. Suggested search settings from the CV
+- [ ] F16. CV feedback
+- [ ] F17. Skill gaps across the jobs found
+- [ ] F18. Per-job CV and cover-letter tailoring
+- [ ] F19. Ashby source
+- [ ] F20. SmartRecruiters source
+- [ ] F21. Careers-page reader (JobPosting markup)
+- [ ] F22. Search-results source (Gemini, OpenAI, Claude or Brave)
+- [ ] F23. Remote Rocketship source (optional, paid)
+- [ ] F24. Firecrawl fetcher (optional)
 
 ## Known issues
 - PRD §13 doesn't assign CV parsing (F6) or the prefilter (F4) to a milestone. Placed in 4 and 5 above.
