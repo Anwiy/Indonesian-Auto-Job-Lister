@@ -278,7 +278,7 @@ Each milestone ends with: tests passing, `PROGRESS.md` updated.
 ## 15. Open Questions
 
 - [ ] Final project name
-- [ ] License (MIT vs AGPL-3.0)
+- [x] License: MIT (settled 2026-12-27)
 - [ ] Which Indonesian sources have usable public endpoints vs need Playwright
 - [ ] Default LLM model recommendation for free-tier users
 

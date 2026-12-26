@@ -4,6 +4,7 @@ import re
 import time
 from abc import ABC, abstractmethod
 from collections.abc import Callable, Mapping
+from importlib.metadata import version
 from types import TracebackType
 from typing import ClassVar, Self
 
@@ -13,7 +14,7 @@ from selectolax.lexbor import LexborHTMLParser
 
 from jobfinder.db.models import RawJob
 
-USER_AGENT = "jobfinder/0.0.1 (open-source job finder)"
+USER_AGENT = f"jobfinder/{version('jobfinder')} (open-source job finder)"
 SNIPPET_CHARS = 2000
 RETRY_STATUSES = frozenset({429, 500, 502, 503, 504})
 
