@@ -21,7 +21,8 @@ llm:
 sources:
   # Board names, from boards.greenhouse.io/<name> or job-boards.greenhouse.io/<name>
   greenhouse: { enabled: true, companies: ["example-co"] }
-  lever: { enabled: false, companies: ["example-co"] } # coming in a later milestone
+  # Board names, from jobs.lever.co/<name>. Capitals matter, e.g. GoToGroup
+  lever: { enabled: false, companies: ["example-co"] }
 
 freshness_days: 14 # hide jobs not seen for this many days
 

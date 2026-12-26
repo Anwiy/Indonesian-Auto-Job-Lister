@@ -1,0 +1,41 @@
+[
+  {
+    "id": "a1",
+    "text": "Data Analyst",
+    "hostedUrl": "https://jobs.lever.co/contoh/a1",
+    "applyUrl": "https://jobs.lever.co/contoh/a1/apply",
+    "createdAt": 1797390000000,
+    "country": "ID",
+    "workplaceType": "onsite",
+    "categories": {
+      "commitment": "Permanent",
+      "department": "Data",
+      "location": "Jakarta",
+      "team": "Analytics",
+      "allLocations": ["Jakarta", "Surabaya"]
+    },
+    "opening": "<div>PT Contoh is a great place to work.</div>",
+    "description": "<div>PT Contoh is a great place to work.</div><div>Kami mencari <b>Data Analyst</b>.</div>",
+    "descriptionBody": "<div>Kami mencari <b>Data Analyst</b>.</div>",
+    "lists": [
+      { "text": "What you will do", "content": "<li>Build dashboards</li>" },
+      { "text": "What you will need", "content": "<li>SQL &amp; Python</li><li>2+ years</li>" }
+    ],
+    "additional": "",
+    "salaryRange": { "currency": "IDR", "interval": "per-month-salary", "min": 8000000, "max": 12000000.5 }
+  },
+  {
+    "id": "a2",
+    "text": "Machine Learning Intern",
+    "hostedUrl": "https://jobs.lever.co/contoh/a2",
+    "workplaceType": "remote",
+    "categories": { "commitment": "Internship", "location": "Singapore" },
+    "description": "<div>Learn with us.</div>",
+    "salaryRange": { "currency": "USD", "interval": "per-year-salary", "min": 24000, "max": 30000 }
+  },
+  {
+    "id": "a3",
+    "hostedUrl": "https://jobs.lever.co/contoh/a3",
+    "categories": { "location": "Jakarta" }
+  }
+]

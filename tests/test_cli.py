@@ -87,10 +87,16 @@ def test_run_stops_on_llm_setup_error(project: Path, monkeypatch: pytest.MonkeyP
 
 def test_sources_list(project: Path) -> None:
     runner.invoke(cli.app, ["init"])
+    config = project / "config.yaml"
+    text = config.read_text(encoding="utf-8")
+    config.write_text(
+        text.replace("sources:\n", "sources:\n  glints: { enabled: true }\n"), encoding="utf-8"
+    )
     result = runner.invoke(cli.app, ["sources", "list"])
     assert result.exit_code == 0
     assert "greenhouse   enabled, 1 companies" in result.output
-    assert "lever        in config, but not available yet" in result.output
+    assert "lever        disabled" in result.output
+    assert "glints       in config, but not available yet" in result.output
 
 
 def test_sources_list_without_config(project: Path) -> None:

@@ -6,11 +6,13 @@ from collections.abc import Callable, Mapping
 from jobfinder.config import SourceConfig
 from jobfinder.sources.base import BaseSource, PoliteClient
 from jobfinder.sources.greenhouse import GreenhouseSource
+from jobfinder.sources.lever import LeverSource
 
 SourceFactory = Callable[[SourceConfig, PoliteClient], BaseSource]
 
 AVAILABLE: dict[str, SourceFactory] = {
     "greenhouse": lambda config, client: GreenhouseSource(config.companies, client),
+    "lever": lambda config, client: LeverSource(config.companies, client),
 }
 
 log = logging.getLogger(__name__)
